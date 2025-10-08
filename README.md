@@ -25,6 +25,8 @@
 └── README.md         # Hướng dẫn sử dụng
 ```
 
+Input videos: [GGDrive](https://drive.google.com/drive/folders/1DPQ5RrUjjXEVUm3iFgKnBXL8lmUjP0Iu?usp=sharing)
+
 ## Run cmd
     ```powershell
     pip install -r requirements.txt
