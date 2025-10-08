@@ -1,0 +1,42 @@
+# BoT-SORT Configuration - ByteTrack + ReID (FULL VERSION)
+# Compatible with Ultralytics 8.3.0+
+# https://docs.ultralytics.com/modes/track/
+
+# ============ TRACKER TYPE ============
+tracker_type: botsort           # Options: 'botsort' or 'bytetrack'
+model: auto
+
+# ============ BYTETRACK PARAMETERS ============
+track_high_thresh: 0.5          # High threshold for first association
+track_low_thresh: 0.1           # Low threshold for second association  
+new_track_thresh: 0.6           # Threshold for initializing new track
+track_buffer: 30                # Buffer to keep lost tracks (frames)
+match_thresh: 0.8               # Matching threshold for data association
+
+# ============ REID PARAMETERS ============
+with_reid: true                 # Enable ReID feature matching
+proximity_thresh: 0.5           # Spatial distance threshold
+appearance_thresh: 0.25         # ReID feature similarity threshold (0-1, lower = stricter)
+
+# ============ GENERAL TRACKING ============
+fuse_score: true                # Fuse detection confidence with tracking score
+min_box_area: 10                # Minimum bbox area to track (pixels)
+mot20: false                    # MOT20 dataset protocol
+
+# ============ TRACK LIFECYCLE ============
+max_age: 30                     # Maximum frames to keep lost tracks
+min_hits: 3                     # Minimum detections before track confirmed
+max_iou_distance: 0.7           # Maximum IOU distance for matching
+
+# ============ CAMERA MOTION COMPENSATION (GMC) ============
+gmc_method: sparseOptFlow       # Options: orb, sift, ecc, sparseOptFlow, none
+
+# ============ REID MODEL (Optional - auto download) ============
+# Uncomment to use specific ReID model:
+# model: osnet_x0_25_msmt17.pt  # Lightweight
+# model: osnet_x1_0_msmt17.pt   # Better accuracy
+# model: osnet_ibn_x1_0_msmt17.pt  # Best accuracy
+
+# ============ ADVANCED (BoT-SORT specific) ============
+cmc_method: sparseOptFlow       # Camera motion compensation method
+frame_rate: 30                  # Expected frame rate (for motion prediction)
